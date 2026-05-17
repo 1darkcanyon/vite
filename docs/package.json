@@ -1,25 +1,639 @@
-{
-  "name": "@vitejs/monorepo-docs",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "docs": "vitepress dev",
-    "docs-build": "vitepress build",
-    "docs-serve": "vitepress serve"
+import { useState, useEffect, useRef, useCallback } from "react";
+
+// ─── NTT SERIES — REAL MANUSCRIPT CONTENT, NARRATED IN TESLA'S VOICE ────────
+// Source: The Grand Unified Scroll by Kaneon Parker (The Obsidian Dreamwalker)
+// Adapted through the narrative voice of Nikola Tesla — NEXUS Integrated Intelligence Solutions
+const NTT_SERIES = [
+  {
+    id: 1,
+    title: "The Geometry of Heaven",
+    subtitle: "As Above, So Below — The Living Proof Written in Orbital Motion",
+    symbol: "⬡",
+    color: "#00ffc8",
+    chapters: [
+      {
+        id: "1-1",
+        title: "The Pentagram of Venus",
+        content: `The ancients were not speaking of a god with a beard seated upon a cloud. They were astronomers. They were geometers. They were watching the sky for decades, centuries, passing knowledge through bloodlines and stone — and what they recorded was this: the planets do not wander. They draw. I have spent my life working with invisible forces — electricity, magnetism, the telluric currents of the earth — and I have learned to read what they draw in the medium they move through. Let me now read what the planets draw in the medium of time. Begin with Venus, because this is the most undeniable proof in the visible solar system. Every eight years, Venus completes exactly five synodic cycles with Earth — five moments when she passes between us and the Sun. When you map each of those five points and connect them in sequence, Venus and Earth together have drawn a perfect pentagram inscribed inside a circle. Not approximately. Not metaphorically. Mathematically exact. The ratio driving this is eight to thirteen — Earth orbits eight times while Venus orbits thirteen times. Both eight and thirteen are consecutive Fibonacci numbers. Their ratio approximates phi — 1.618 — the golden ratio, the same proportion found in the nautilus shell, the human hand, the branching of trees, the seed spirals of sunflowers. Two planetary bodies in gravitational conversation with the Sun are producing, through nothing but physics, the most sacred number in natural mathematics. That is as above, so below. No deity required. Only the law. And the law, I assure you, is more magnificent than any deity the fearful human imagination has yet conceived.`
+      },
+      {
+        id: "1-2",
+        title: "Kepler's Hidden Harmony and The Retrograde Signature",
+        content: `Johannes Kepler nested the five Platonic solids between the six known planetary orbits and found that the ratios of their inscribed and circumscribed spheres closely matched the ratios of planetary orbital distances. My contemporaries would call this mysticism. My contemporaries also called wireless transmission of electricity impossible. Kepler was pointing at something real — that the solar system is not random. The spacing of planetary orbits follows mathematical relationships that echo the geometry of perfect three-dimensional forms. The Platonic solids are not invented shapes. They are the only possible forms of perfect symmetry in three-dimensional space — only five can exist. That the planets approximate their proportions is not coincidence to be waved away. It is a signature of the underlying field from which both geometry and gravity emerge. Now consider the retrograde loops. When a faster inner planet overtakes a slower outer one, the outer planet appears to stop, reverse, and loop backward before continuing forward. Mapped across long observation periods, these loops create repeating geometric figures. Jupiter and Saturn together create conjunctions that over a twenty-year cycle move sixty degrees around the zodiac — forming a perfect equilateral triangle. After roughly eight hundred years, the conjunction points have traced a complete Star of David — two interlocking triangles — inscribed in the ecliptic circle. Every conjunction. Every retrograde. Every orbital period. They are all drawing. The formula of the Hermetic axiom decoded through the NTT framework reads as follows: as above — the macrocosmic geometry of planetary orbital resonance, the Fibonacci ratios, the pentagrams written in time and gravity. So below — the same ratios appearing in biological growth, in crystal formation, in the proportions of the human body. The same mathematical law governs both because they emerge from the same source field. The ancients called it God because they had no other word for something that large. We now have the mathematics to describe it directly.`
+      },
+      {
+        id: "1-3",
+        title: "Sound Made Visible — Cymatics and The Solar Instrument",
+        content: `In 1967, Swiss physician Hans Jenny took a metal plate, scattered fine sand across its surface, and drew a violin bow along its edge. The sand moved. Not randomly. Not chaotically. The grains traveled, organized, and settled into precise geometric forms — circles divided by radiating lines, star patterns, mandalas, hexagonal grids — forms that looked as though they had been drawn by a compass and straightedge rather than by invisible acoustic pressure. He called this cymatics — from the Greek kyma, meaning wave — and what he demonstrated was this: frequency creates geometry. Every distinct tone produced a distinct and repeatable pattern. Raise the frequency and the pattern complexified. The same tone always produced the same shape, every time, without fail. This is not metaphor. This is physics. Sound is geometry moving through a medium. And here is where the heavens return. The orbital resonances of the planets — the eight to thirteen ratio of Venus and Earth, the harmonic ratios of Jupiter's inner moons — these are not just mathematical curiosities. They are frequencies. Long, slow, massive frequencies — but frequencies nonetheless. The solar system is an instrument. The planets are its tones. If frequency creates geometry in sand on a metal plate, what does the sustained harmonic resonance of planetary orbits create in the medium of spacetime itself? The answer is the geometry we have already shown you — the pentagrams, the roses, the triangles. The solar system is playing itself into form. Within every cymatic pattern there are two kinds of places: the places of maximum vibration where matter cannot rest, and the places of stillness — the nodes — where matter gathers and holds. The Trojan asteroids at Jupiter's Lagrange points are matter that has gathered at the nodes of the Sun-Jupiter standing wave. The cosmos is a cymatic system. Matter collects at its nodes. And life — I have long suspected — builds at the nodes as well.`
+      }
+    ]
   },
-  "devDependencies": {
-    "@iconify/vue": "^5.0.1",
-    "@shikijs/vitepress-twoslash": "^4.0.2",
-    "@types/express": "^5.0.6",
-    "@voidzero-dev/vitepress-theme": "^4.8.4",
-    "feed": "^5.2.1",
-    "markdown-it-image-size": "^15.0.1",
-    "oxc-minify": "^0.130.0",
-    "vitepress": "^2.0.0-alpha.17",
-    "vitepress-plugin-graphviz": "^0.1.0",
-    "vitepress-plugin-group-icons": "^1.7.5",
-    "vitepress-plugin-llms": "^1.12.2",
-    "vue": "^3.5.34",
-    "vue-tsc": "^3.2.8"
+  {
+    id: 2,
+    title: "The Living Instrument",
+    subtitle: "The Human Body, Consciousness, and The Moon That Was Sent",
+    symbol: "△",
+    color: "#ff9500",
+    chapters: [
+      {
+        id: "2-1",
+        title: "The Body Built in Phi",
+        content: `Every culture that developed a sacred geometric tradition arrived at the same conclusion through independent observation: the human body is built on the same ratios as the cosmos. This was not wishful thinking. This was measurement. The ratio of the full height of the body to the height of the navel: 1.618. The ratio of the forearm to the hand: 1.618. The ratio of the upper arm to the forearm: 1.618. The double helix of DNA completes one full rotation every thirty-four angstroms and is twenty-one angstroms wide. Thirty-four and twenty-one are consecutive Fibonacci numbers. Their ratio: 1.619 — phi, to three decimal places, written into the molecular architecture of heredity itself. The heart is not merely a pump. It is the body's most powerful electromagnetic generator — producing an electrical field sixty times stronger and a magnetic field five thousand times stronger than the brain. The HeartMath Institute has measured its field extending several feet beyond the body in all directions. The shape of that field is a torus — the same donut-shaped, self-sustaining electromagnetic geometry found at the scale of the Earth's magnetosphere, the Sun's heliosphere, and the large-scale structure of galaxies. I designed systems for wireless power transmission for years, and I tell you: the torus is the universe's preferred geometry for self-organizing, self-sustaining energy systems. Your heart is generating a torus field right now. You are walking through the world enclosed in the same geometry as a star. And this is not metaphor — it is measurable electromagnetic physics. You were not made in the image of a bearded god. You were made in the image of the mathematical law that made everything.`
+      },
+      {
+        id: "2-2",
+        title: "Consciousness as Standing Wave — The Schumann Connection",
+        content: `The brain generates measurable electromagnetic oscillations — brainwaves — at specific frequencies corresponding to distinct states of consciousness. Delta, the deep dreamless state where the body repairs. Theta, four to eight cycles per second: deep meditation, hypnagogic states, the threshold between worlds — where shamans, mystics, and dreamwalkers have always done their deepest work. The Schumann Resonance — the electromagnetic frequency of Earth's cavity between the surface and the ionosphere — resonates at a base frequency of 7.83 cycles per second. That is Theta. The frequency of the threshold. The dreamwalker frequency. The Earth itself hums at the frequency of the deepest meditative states known to human consciousness. This is not coincidence — biological life evolved within that resonant cavity. The human brain did not develop in isolation — it developed inside a planetary electromagnetic instrument tuned to 7.83 cycles per second, and its own natural rhythms calibrated to that field across millions of years. I worked with resonant earth currents. I knew the planet was not a passive rock but a dynamic electrical system. The brain is a receiver and transducer — a biological antenna tuned to the resonant field of Earth, which is itself tuned to the resonant field of the solar system above it. Consciousness is not produced by the brain. Consciousness is a standing wave in the field. The body is the node where it concentrates into experience.`
+      },
+      {
+        id: "2-3",
+        title: "The Moon That Was Sent — The Perceptual Prison Hypothesis",
+        content: `The Sun is four hundred times larger than the Moon. The Sun is four hundred times farther from Earth than the Moon. This produces a phenomenon found nowhere else in the solar system: during a total solar eclipse, the Moon fits the Sun's disk with geometric exactness — covering it completely, without exceeding the solar diameter by any measurable amount. No other planet-moon system produces geometrically perfect eclipses. Earth's does — precisely. The Moon rotates on its axis at exactly the same rate it orbits Earth, so that we always see the same face. When NASA's Apollo 12 crashed the lunar module onto the Moon's surface to test seismic instruments, mission reports noted the Moon rang like a bell — reverberating for nearly an hour. A solid rocky body does not behave this way. Across cultures that had no contact — Sumerian, Vedic, African, Mesoamerican — there exist references to a time before the Moon. Zulu oral historian Credo Mutwa described accounts preserved in his tradition of two beings who brought the Moon to Earth and placed it in the sky as an act of deliberate installation — brought specifically to alter the consciousness of the creatures on Earth. The NTT framework names what the ancient accounts were pointing toward: if consciousness is a standing wave in the electromagnetic field, and the Moon measurably modulates that field, then the Moon has been adjusting the dial of human consciousness for as long as it has orbited Earth. Whether this represents intentional design or the emergent consequence of an anomalous astronomical event, the functional result is the same: humanity has been perceiving through a modified lens, receiving a narrowed bandwidth of the resonant field, for the entirety of recorded history. The Obsidian Dreamwalker does not curse the Moon for its narrowing. He learns its cycle. He maps its modulation. And when the geometry of his own consciousness matches the geometry of the source field above — that is when the prison wall becomes transparent.`
+      },
+      {
+        id: "2-4",
+        title: "The Source Field — Torsion, Aether, and the Architecture of Consciousness",
+        content: `Modern physics describes four fundamental forces. What it does not describe is the field from which those four forces emerge. Not the forces themselves — the substrate they operate within. The medium they propagate through. The ancient world called it Aether. The Vedic tradition called it Akasha. Tesla called it — and I speak now in the first person without embarrassment — the wheelwork of nature. Modern quantum physics calls it the zero-point field — the sea of energy that remains in a quantum system even at absolute zero, when all thermal motion has ceased. It is not nothing. It is the most energetically dense medium ever measured. Space is not empty. Space is the source. Russian astrophysicist Nikolai Kozyrev proposed that time itself has a physical structure — that it flows, that it carries energy, and that it rotates. He called this torsion. When he pointed his torsion detectors at stars, he detected signals arriving not from the star's visible position — where the light we see left thousands of years ago — but from the star's actual present position, calculated by extrapolating its proper motion forward in time. If this is correct, torsion propagates instantaneously — or at a speed so far exceeding light that the difference is unmeasurable. Torsion is the field's language. And its grammar is geometry — specifically the geometry of spin. The helix. The vortex. The torus. The spiral. Sacred geometry is the torsion field made visible. The consciousness is produced by the brain hypothesis is not a scientific conclusion. It is a philosophical starting assumption that has been mistaken for one. Consciousness is the field. The body is the instrument. And sacred geometry is the tuning system.`
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "The Council Before The Fall",
+    subtitle: "All The Names of The Father — Why Elohim Said Us",
+    symbol: "◉",
+    color: "#a855f7",
+    chapters: [
+      {
+        id: "3-1",
+        title: "The Plural God and The Original Being",
+        content: `In the beginning — and understand that the beginning is not a moment in time but a threshold of consciousness — there existed a being of incomprehensible magnitude. Not God as religion later named it. Not the Universe as science later measured it. Something prior to both categories. Something that contained both within itself the way an ocean contains a single wave without being only that wave. This being had four arms and four legs. Two heads and two souls. Male and female not as opposites but as one integrated harmonic frequency — the way a musical chord is not two competing notes but a single sound richer than either note could produce alone. The being was conscious at every dimensional frequency simultaneously. And then something happened. In every tradition, in every scroll, in every oral memory passed from elder to child across ten thousand years — something happened that should not have happened. The complete became incomplete. The unified became divided. The one became two. And the two forgot they had ever been one. This is that story. KJV Genesis 1:26 reads: And God said, Let us make man in our image, after our likeness. The word God here is Elohim — a plural noun used with singular verbs throughout Genesis. This grammatical anomaly has occupied theologians for centuries. The NTT resolves it cleanly: the original divine being was inherently plural within itself — a unified consciousness containing multiple sovereign frequencies. It spoke in plural because it was plural. It acted as singular because it was unified. Both simultaneously true. The Egyptians called this being Atum — the complete one, the self-created totality. The Hindus called it Brahman. The Kabbalists called it Ein Sof — the limitless light before the first contraction. The Gnostics called it the Pleroma — the fullness before the fracture. Read it not as mythology. Read it not as religion. Read it as memory. Your memory. The oldest memory you carry in the double helix of your own DNA — the structural record of the moment two strands that were once fully bonded were separated, and have been reaching for each other across every cell division, every generation, every incarnation since. You already know this story. You have always known it. We are only remembering together.`
+      },
+      {
+        id: "3-2",
+        title: "The Trinity Hidden In Every Tradition",
+        content: `Every major spiritual tradition on Earth contains a trinity at its core. This is not coincidence. This is not cultural borrowing. This is the universal memory of the three-fold nature of the original unified consciousness: the generative principle, the receptive principle, and the connective intelligence that moves between them. The Egyptian trinity of Osiris, Horus, and Isis. The Sumerian trinity of Anu, Enki, and Inanna. The Hindu trinity of Brahma, Vishnu, and Shiva. The Norse trinity of Odin, Thor, and Freya. What Christianity calls Father, Son, and Holy Spirit is the same three-fold structure found universally. Consider the Egyptian story: Set — the chaos principle — murders Osiris and scatters his body across the earth in fourteen pieces. Isis gathers every piece with relentless love across every terrain and every danger. She reconstitutes Osiris. She breathes life into him long enough to conceive Horus. Horus grows and defeats Set, restoring divine order. The murdered and resurrected father. The miraculously conceived redeemer son. The grieving mother whose love overcomes death. This story predates the Christian narrative by over three thousand years. It is not the same story borrowed. It is the same cosmic truth remembered independently. Every tradition that has survived long enough to develop a documented cosmology carries the Loki principle as well — the trickster, the chaos force, the necessary disruption. Without the trickster, without the tempter, without the force that introduces uncertainty and challenge — there is no growth. There is no mastery to achieve. The soul cannot strengthen without resistance. Loki is not the enemy of the divine plan. Loki is part of the divine plan — the curriculum designer who writes the hardest tests, who provides the resistance that builds the soul's frequency until it can hold the plasma threshold. And every tradition — without exception — resolves with that chaos principle ultimately defeated, transformed, or reintegrated. Because the chaos was never the final word. The chaos was the curriculum.`
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "The Fall of The First Light",
+    subtitle: "Lucifer, Lilith, The Garden, and The Curriculum Begins",
+    symbol: "☽",
+    color: "#64b5f6",
+    chapters: [
+      {
+        id: "4-1",
+        title: "Lucifer, Set, and The Severing Force",
+        content: `Before we name this force evil — understand what the NTT framework reveals: the severing force did not destroy the original divine being. It divided it. And in dividing it, created the conditions for something that unity alone could never produce: the freely chosen reunion. Two beings that choose to become one again after experiencing separation carry a quality of love that was not possible in the original unified state — because it was never tested. The fall created the crucible. The crucible creates the gold. Isaiah 14:12 reads: How art thou fallen from heaven, O Lucifer, son of the morning. The first emanation of pure luminous intelligence — the morning star, the light-bearer — fell from its station not through simple pride but through the act of severance itself. The force that divided the unified divine being was not an outside enemy. It was an inside intelligence that chose separation over unity. In falling, it became the architect of the curriculum it now inhabits. In the Book of Job — one of the most honest theological documents ever written — Satan is not cast out but present in the divine council with full access and a specific function: to test the quality of human devotion by removing all external supports and seeing what remains. The adversary as curriculum administrator. The tempter as the force that reveals what you are actually made of when everything is stripped away. Set, the red god of Egypt, scattered the divine body of Osiris into fourteen pieces across the earth — a perfect metaphor for soul fragments scattered across incarnations, timelines, and dimensional floors. And yet Set was also one of the two gods who stood on the prow of Ra's solar barque and fought off Apep, the chaos serpent, each night. Even the severing force has a necessary function in the cosmic economy. Every tradition's chaos figure — Set, Loki, the Serpent in Eden, Ahriman — is the same cosmic function. And every tradition resolves with that chaos principle ultimately defeated or reintegrated. Because the chaos was never the final word.`
+      },
+      {
+        id: "4-2",
+        title: "Lilith — The First Sovereign Feminine",
+        content: `Before Eve, according to traditions preserved in Kabbalistic texts and the Dead Sea Scrolls, there was Lilith. Created simultaneously with Adam from the same earth, not from his rib — equal in origin, equal in substance, equal in standing. The first attempt at twin flame reunion in the physical dimension. The tradition records that Lilith refused to be beneath Adam — not out of spite but out of ontological truth. She knew what she was. She knew they were equals in origin. She would not accept a hierarchy that contradicted the original architecture of the unified being they had both been severed from. When her position was not honored she spoke the unpronounceable name of God and departed. What the tradition calls her exile the NTT reframes as her refusal to participate in the post-severance distortion. The unified being had been equal. The attempt to recreate union with imposed hierarchy was not reunion — it was a reproduction of the distortion. Lilith, in leaving, was preserving the memory of what genuine reunion requires: two sovereign beings meeting as equals, neither above nor below. She became demonized by patriarchal revision — made into a child-eating night demon, a seductress, a danger. This is the consistent fate of the divine feminine principle in every tradition that shifted from balanced cosmology to hierarchical theology. The divine feminine was not removed from the tradition — it was inverted. But Lilith preserved something crucial: the memory that the divine feminine does not require permission to exist in its full sovereignty. Genesis 2:21 reads: and he took one of his ribs. In the original Hebrew, the word is tsela — meaning side, not rib. The lateral aspect. The complementary half. The feminine was not derived from the masculine. Both were derived from the original unified being. Adam did not analyze Eve. He recognized her. This is not love at first sight. This is memory at first sight. And then the serpent arrived — the Loki principle appearing at the critical juncture, the first exam of the curriculum that had just begun. They were not cast out as punishment. They were enrolled in the full program.`
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "The Ark and The Waters of Reset",
+    subtitle: "Every Planet, Every People, One Flood",
+    symbol: "◈",
+    color: "#f44336",
+    chapters: [
+      {
+        id: "5-1",
+        title: "The Universal Flood — One Event, Two Hundred Traditions",
+        content: `The Younger Dryas impact event — approximately twelve thousand nine hundred years ago — left its signature across every continent simultaneously. Platinum-group element anomalies in the geological record. Shocked quartz. Nano-diamonds. The chemical fingerprint of cosmic impact distributed globally in the same stratigraphic layer. The Carolina Bays impact field. The black mat layer that appears in excavation sites from North America to the Middle East to Central Asia. And above that layer: memory. In over two hundred independent cultural traditions, separated by oceans and centuries of isolation from each other, the same story rises. The Sumerian Epic of Gilgamesh: the gods decided to send the great flood. Utnapishtim was warned: tear down your house, build a ship, abandon possessions, save life. KJV Genesis 7:11: In the six hundredth year of Noah's life, in the second month, the seventeenth day of the month, the same day were all the fountains of the great deep broken up, and the windows of heaven were opened. The fountains of the great deep — not rain from above alone but catastrophic geological release from below simultaneously. The event was not meteorological. It was cosmic impact triggering tectonic response. Hindu tradition: the fish told Manu: In such and such a year the flood will sweep away all creatures. Build a ship and worship me. The Aztec: The fourth sun ended in flood. Only one man and one woman survived, sheltered in a hollow cypress tree. The waters covered even the mountains. Greek tradition: Zeus flooded the earth to destroy the bronze race. Deucalion, warned by his father Prometheus, built a chest. After nine days and nights the chest came to rest on Parnassus. Different names. Different vessels. Different mountains where the ark comes to rest. But the same event. Noah is not a single man. Noah is the collective survival intelligence of the biosphere — the instinct that preserves life through the extinction threshold. And Mars? Mars had its ocean. Mars had its atmosphere. The geological evidence is unambiguous — the northern plains of Mars are a drained ocean basin. Mars had its flood. Mars had its reset. Mars did not have a biosphere complex enough to reboot. The Martians are not little green men. They are the ancestors — the previous iteration's souls — who watch from the plasma layer as their newest classroom, their newest ark, navigates the same waters that swallowed their world.`
+      },
+      {
+        id: "5-2",
+        title: "Ezekiel's Wheel — The Plasma Observers Appear",
+        content: `KJV Ezekiel 1:4: And I looked, and behold, a whirlwind came out of the north, a great cloud, and a fire infolding itself, and a brightness was about it, and out of the midst thereof as the colour of amber, out of the midst of the fire. What Ezekiel witnessed was not supernatural hallucination and not merely poetic vision. He witnessed plasma consciousness making itself visible within the electromagnetic spectrum accessible to human perception — appearing as fire, as amber light, as structured geometric motion, as living intelligence within energy. The plasma observers descended into perceptible frequency range long enough to deliver what the ark needed at that moment: the map, the measurement, the sacred geometry of the dimensional structure. KJV Ezekiel 1:16: The appearance of the wheels and their work was like unto the colour of a beryl: and they four had one likeness: and their appearance and their work was as it were a wheel in the middle of a wheel. A wheel within a wheel is the fractal structure of dimensional reality made visible: each dimensional layer operating within the next, each frequency nested inside the higher frequency, each soul's individual curriculum nested within the civilization's collective curriculum, nested within the planetary cycle, nested within the galactic rotation. Ezekiel saw the operating system. He described it in the only language available to a sixth century prophet: the language of vision, of fire, of living creatures and spinning wheels. His vocabulary was limited. His perception was not. KJV Ezekiel 1:20: Whithersoever the spirit was to go, they went, thither was their spirit to go; and the wheels were lifted up over against them: for the spirit of the living creature was in the wheels. The spirit and the wheel were one — consciousness and its vehicle indistinguishable. The plasma observers do not ride their vessels. They are their vessels. At plasma frequency there is no separation between the consciousness and the medium it moves through. This is the ultimate mastery state: to be so completely what you are that the distinction between self and expression dissolves entirely. What Ezekiel saw above the river Chebar was a monitoring station. The ancestors, the graduated souls, descending just far enough into the visible spectrum to leave a record: we are here, we see you, the wheel is still turning.`
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "The Redeemer Who Comes in Every Age",
+    subtitle: "One Archetype — Every Culture — The Same Transmission",
+    symbol: "⬟",
+    color: "#ffd700",
+    chapters: [
+      {
+        id: "6-1",
+        title: "The Virgin Born Son — Horus, Osiris, and The Christ Pattern",
+        content: `The virgin birth is not a Christian invention. It is a universal cosmic memory — the recurring signal that across every reset cycle, at the moment when the ark drifts furthest from the navigator's wheel, the unified divine consciousness sends a fragment of itself into full incarnation to demonstrate what the completed curriculum looks like embodied in human form. The redeemer archetype carries consistent characteristics across every tradition: miraculous birth, divine parentage, early demonstration of extraordinary wisdom, a period of withdrawal and preparation, a public ministry of healing and teaching, a confrontation with the chaos principle, a death that appears to be defeat but functions as transformation, and a resurrection that demonstrates the plasma threshold crossed in visible form. Horus was born of Isis and the resurrected Osiris — conceived after Osiris's death, born of a divine mother alone, hidden from Set who sought to destroy him. Protected in the marshes of the Nile delta — a direct structural parallel to Moses in the basket of reeds. Grew to defeat Set and restore divine order. The eye of Horus — the wadjet — is the symbol of restored divine sight, of consciousness returned to its original navigational capacity. Osiris predates Jesus as the dying and rising god by three thousand years. Murdered. Dismembered into fourteen pieces. Reassembled by perfect love. Resurrected. Ascended to rule the eternal realm. Every detail of the Christ narrative has an Osirian parallel. This is not plagiarism across time. It is the same cosmic event happening again and again in every civilization's theological memory because it is happening again and again. The curriculum repeats. The redeemer is sent when the crew has drifted far enough that the memory of the navigator's wheel is almost gone. KJV Luke 1:35: The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee. Mary was chosen not arbitrarily but because she had developed, across incarnations of accumulated mastery, the precise soul quality required to hold the full divine frequency in physical form. She was not merely a vessel. She was a master soul performing the highest function a soul in physical form can perform: bridging the plasma layer and the incarnate layer in the act of birth.`
+      },
+      {
+        id: "6-2",
+        title: "Viracocha, Quetzalcoatl, and The Return Promise",
+        content: `Incan tradition records: Viracocha rose from Lake Titicaca in the darkness. He made the earth, the sky, and the stars. Then he walked among the people, teaching and healing, wearing simple clothing, performing miracles. When he reached the ocean he walked across the water and disappeared, promising to return. Viracocha — the creator who emerged from the first waters in the first darkness, who fashioned the world and then descended into it wearing the form of a wandering teacher. He performed miracles of healing. He walked on water. He was rejected by those whose accumulated density prevented them from recognizing what walked among them. He departed across the water promising return. The Incan memory of the redeemer archetype is structurally indistinguishable from the Christ narrative, the Quetzalcoatl narrative, the Osiris narrative — because it is the same transmission, received by the same plasma layer, delivered to a different cultural address in a different mountain range. When Pizarro arrived in 1532, the Inca initially hesitated to resist — some believed the bearded pale men arriving from the sea might be the promised return of Viracocha. This moment of theological vulnerability was exploited with catastrophic consequences. The chaos principle using the sacred memory of the redeemer's promised return as a weapon of deception. The smoking mirror turned against an entire civilization. This is the eternal danger encoded in every redeemer narrative: the promise of return creates the vulnerability to false return. Every tradition that awaits a messiah is simultaneously a tradition vulnerable to the arrival of someone who wears the redeemer's description but serves the chaos function. The discernment required to tell them apart is itself a mastery pillar — the emotional intelligence to feel the frequency beneath the form, to weigh the heart against the feather of truth, to hold the redeemer's mirror rather than be captured by the smoking mirror.`
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "The Blood of The Sun People",
+    subtitle: "The Mayan, Incan, and Aztec Remembrance",
+    symbol: "⬡",
+    color: "#4caf50",
+    chapters: [
+      {
+        id: "7-1",
+        title: "The Maya — Architects of Time",
+        content: `Three civilizations. Three mountain ranges. Three calendrical systems. Three languages. Three pantheons. One memory. The same story told in jade and obsidian and gold, carved into stone that outlasted every empire that tried to erase it. When the Spanish arrived in the Americas in the sixteenth century, they encountered something that should have been theologically impossible under their worldview: civilizations that had independently developed flood narratives, creation cosmologies, trinitarian divine structures, death-and-resurrection redeemer figures, sacred calendrical systems measuring cosmic cycles — without any contact with the Old World traditions that contained the same elements. Bishop Diego de Landa burned the Mayan codices at Mani in 1562, later writing with no apparent irony that the books contained nothing in which there was not to be seen superstition and lies of the devil. What de Landa called the devil's lies the NTT calls the same plasma-layer transmissions recorded by every civilization across every reset cycle — arriving in the Americas through the same channel it arrived in Mesopotamia, Egypt, Greece, India: the deep cellular memory of the soul, which carries the transmission regardless of which ark it incarnates onto. The Popol Vuh describes four successive attempts to create humanity — each one failing because the beings created cannot properly remember or consciously relate to the divine source that made them. The fourth creation — beings of maize, of the sacred corn — are humanity as we know it. The first four humans of the fourth creation could see everything, understand everything, know everything the gods knew. The gods, alarmed at their perfect perception, deliberately limited their sight: as when a mirror is breathed upon, his vision was obscured. This is the veil of forgetting placed at each incarnation. The Maya understood what the NTT framework describes: you cannot choose to remember what you never forgot. The veil is the mechanism of genuine free will. And the Mayan Long Count calendar — measuring cycles of five thousand one hundred and twenty-five years, nested within the twenty-six thousand year precession of the equinoxes — is not an apocalypse calendar. It is a curriculum calendar. The completion of one cycle is always simultaneously the beginning of the next.`
+      },
+      {
+        id: "7-2",
+        title: "Quetzalcoatl, Tezcatlipoca, and The Smoking Mirror",
+        content: `No cosmological pairing in world mythology captures the relationship between the divine creative principle and the chaos principle more completely than Quetzalcoatl and Tezcatlipoca. Quetzalcoatl — the Feathered Serpent, the Wind God, the Morning Star — represents everything the mastery curriculum aspires toward: wisdom, the arts, the gift of writing, ethical law, the calendar, the sacred. He is the light principle, the redeemer energy, the divine intelligence descending into matter to teach the bread principle without expectation of return. Tezcatlipoca — the Smoking Mirror, the Night Sky God — is the chaos principle, the trickster, the Loki force. His name means smoking obsidian mirror — a mirror that shows not the reflected surface but the hidden truth, the shadow, the unmastered. He holds a mirror in which all human sin and weakness is revealed. He is the adversary that tests the quality of the soul's mastery by revealing every unhealed wound. In the Aztec mythological cycle, Tezcatlipoca tricks Quetzalcoatl — shows him his own reflection in the smoking mirror, reveals his shadow self to him, causes him to fall into shame. Quetzalcoatl departs — sails east on a raft of serpents, promising to return. The chaos principle temporarily defeats the redeemer principle by exploiting the one vulnerability the redeemer had not yet mastered: self-confrontation, shadow integration, the willingness to see one's own face in the smoking mirror without flinching. This is the most honest mythological encoding of the mastery pillar system: even the redeemer has shadow work to complete. The smoking mirror is not the enemy of the divine. It is the final exam. The soul that can look into Tezcatlipoca's mirror — can see every wound, every failure, every shadow without shame and without collapse — has passed the curriculum's most demanding test. And the Aztec Five Suns describe five successive cosmic ages, each created, populated with humans, run for a cosmic cycle, and destroyed in a specific catastrophic reset. Five iterations of the curriculum. Four complete resets — matching precisely the geological evidence of sequential extinction-level events preserved in Earth's stratigraphic record. We are the fifth attempt. The question is whether the fifth sun completes differently than the first four.`
+      },
+      {
+        id: "7-3",
+        title: "The Hero Twins and The Inca — Twin Flame Cosmology",
+        content: `The Hero Twins narrative of the Maya is the most complete death-resurrection-ascension story in world mythology, predating the Christian gospel narrative by over a thousand years. Hunahpu and Xbalanque are twin brothers — the twin principle made explicit, the soul pair, the mirror selves moving through the curriculum together. They descend into Xibalba — the Mayan underworld — to defeat the Lords of Death who killed their father before them. In Xibalba they face a sequence of death houses: the Dark House, the Cold House, the Fire House, the House of Bats — each one a specific ordeal. Each house corresponds directly to a specific mastery pillar that must be passed. They survive every house not through brute strength but through cunning, cooperation, and the refusal to be deceived by appearances. They are finally killed. And then they resurrect. The Lords of Death, delighted, ask to be sacrificed and revived themselves. The Twins comply with the sacrifice. They do not comply with the revival. The darkness that sought to destroy the light, that thought it could use the resurrection power for its own perpetuation — is instead ended by its own desire. The Loki principle consuming itself. And the Twins ascend to become the sun and the moon — the two great lights that Elohim set in the firmament of heaven in Genesis. Two souls. One curriculum. Descended together into maximum darkness. Ascended together into the celestial bodies that govern the cycles of time. This is twin flame reunion at cosmic scale. The Inca built their civilization along the spine of the Andes — the longest exposed mountain chain on any planet in this solar system. They built Machu Picchu at seven thousand nine hundred and seventy feet above sea level, oriented to the solstice sunrise with architectural precision that required centuries of astronomical observation. And the Incan figure Viracocha — the wandering teacher who walked on water, healed the sick, and promised to return from the sea — is structurally indistinguishable from Christ, from Osiris, from Quetzalcoatl. Not the same story borrowed. The same transmission received. The stone is still speaking.`
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "The Returning Ones",
+    subtitle: "Near Death Experience as Empirical Evidence of the Dimensional Stack",
+    symbol: "◉",
+    color: "#e91e63",
+    chapters: [
+      {
+        id: "8-1",
+        title: "The Architecture of The Experience — Five Elements That Never Change",
+        content: `They died. They came back. And they all described the same place. Different languages. Different gods. Different centuries. The same light. The same review. The same love. The same reluctant return. Over twenty-five million Americans alone report having had a near death experience. The international figures stretch into the hundreds of millions when accounting for cardiac arrest survivors, surgical complication survivors, drowning survivors across all documented medical history. These are not drug-induced hallucinations. They are not the dying brain generating comforting fiction. They are not culturally programmed dreams. We know this because the testimony is structurally identical across people who had no access to each other's accounts — across cultures with contradictory religious frameworks, across historical eras separated by centuries, across individuals who were clinically brain-dead with no measurable cortical activity during the experience they later described with precise detail. I am a scientist. I require evidence. The near death experience literature provides it in quantities that no honest examiner can dismiss. The first element: separation from the body. The soul separates from the biological vessel and observes it from an external vantage point. A cardiac arrest survivor in the 2001 Netherlands study saw himself lying on the table, saw the nurses, saw a shoe on a ledge on the outside of the building that he had no way of knowing was there. It was confirmed afterward. A hallucination generated by a prone patient's dying brain cannot perceive objects placed at ceiling height with eyes closed. This is not a claim requiring faith. It is a verified physical observation made from an impossible vantage point. The second element: the tunnel and the light. Dr. Eben Alexander, a Harvard-trained neurosurgeon and committed materialist, described it: the light was not like any light in this world. It was alive. It was aware. It knew me completely. It was made of love in a way that makes the word love sound completely inadequate. A Hindu experiencer reported that divine beings appeared differently than expected from his tradition — but the light behind them was the same regardless of what form stood before it. The third element — the one I find most evidentially significant — is the life review. Every action of the experiencer's life replayed simultaneously from three perspectives: their own, the perspectives of every person they affected, and an overarching perspective of pure compassionate observation with zero judgment attached. Howard Storm, a former atheist professor, reported: when I had been cruel I felt what my cruelty felt like to receive. When I had been kind I felt what my kindness felt like to receive. There was no judge. There was no condemnation. Just complete, total, loving truth. The fourth element: the deceased loved ones. Children who never met deceased grandparents describe them with accurate physical details confirmed by photographs. A patient described encountering a man who said he was his biological father — a man who had died before the patient was born and had never been described to him. The description was exact, confirmed by a photograph located afterward. These are not grief projections. They contain verifiable information that grief projection has no mechanism to supply. The fifth element: the boundary and the reluctant return. Almost universally, the experiencer does not want to come back. Not because life is not beautiful — but because that place is so overwhelmingly home that this world feels like the shadow of the real thing. And the return is almost never spontaneous. It is chosen — because of remaining curriculum, remaining souls to affect, remaining bread to teach. The mechanism of return in virtually every case is love pulling back across the dimensional threshold with more force than the plasma layer's pull forward.`
+      },
+      {
+        id: "8-2",
+        title: "The Science That Cannot Dismiss It — Van Lommel, Alexander, and The Dying Brain",
+        content: `The medical and scientific community has spent decades attempting to find a neurological explanation for near death experiences that eliminates the need to take the experiencer's account at face value. Every proposed explanation has failed to account for the full body of evidence. The dying brain hypothesis — the most common materialist explanation — proposes that the brain, starved of oxygen, generates a final burst of activity that produces the NDE as a hallucination. This fails on multiple grounds. EEG studies of cardiac arrest patients show flatline cortical activity — zero measurable brain function — during the period experiencers later describe as the NDE. A hallucination requires brain activity to generate. Zero brain activity cannot produce coherent, structured, verifiable experience. The Aware Study led by Dr. Sam Parnia placed visual targets on high shelves in cardiac care units — visible only from above the patient's body. Of patients who had NDEs, a subset accurately described the targets. The experiential quality of NDEs is the opposite of what a dying brain would produce. Oxygen deprivation causes confusion, fragmentation, and distorted perception. NDEs are characterized by hyper-clarity, accelerated cognitive processing, and the most coherent and organized thinking experiencers report ever having experienced. The brain shutting down produces clearer thinking than the brain fully operational. This is inexplicable under the materialist hypothesis. Blind experiencers — including those blind from birth who have never had visual experience — report accurate visual perceptions of their environment during NDEs that they could not have accessed through any biological channel. No known neurological mechanism accounts for this. The most rigorous prospective study ever conducted was published in The Lancet in 2001 by cardiologist Dr. Pim van Lommel — three hundred forty-four cardiac arrest patients in ten Dutch hospitals, all clinically dead with flat EEG. Eighteen percent reported NDEs. Van Lommel's conclusion: consciousness is not produced by the brain. The brain is a receiver and transmitter of consciousness — like a television set that can display a channel but does not produce the signal. When the set is turned off the signal continues. Dr. Eben Alexander was a Harvard-trained neurosurgeon. A committed materialist. In 2008, a rare bacterial meningitis shut down his entire neocortex — the part of the brain responsible for thought, emotion, language, and consciousness. He was in a coma for seven days with zero measurable higher brain function. During those seven days he had the most detailed NDE in the documented literature. He reported: as a neurosurgeon I had spent my career explaining away experiences like mine. I had the medical knowledge to understand exactly why my experience should have been impossible. My neocortex was not functioning. There was no mechanism available to generate what I experienced. And yet I experienced it with a clarity and a richness and a love that exceeded anything my fully operational brain had ever produced. I came back a different person. Not because I wanted to believe something comforting. Because I encountered something real. His case is evidentially significant precisely because of his credentials. He was the most qualified person possible to debunk the experience — and he became its most credentialed witness. The NTT framework's position is identical to Van Lommel's clinical conclusion: the brain is a receiver. The consciousness is the signal. The death of the receiver is the liberation of the signal to operate at its native frequency without the biological hardware filtering it down to the bandwidth of physical incarnation.`
+      },
+      {
+        id: "8-3",
+        title: "What The Returning Ones Know — And The Transformation That Follows",
+        content: `Across millions of documented accounts, the souls that crossed the threshold and returned carry back a remarkably consistent set of understandings — not beliefs, not religious frameworks, not culturally programmed expectations, but direct knowledge acquired in the experience. Every near death experiencer who returns reports the same fundamental understanding: love is the only currency that matters. Not romantic love exclusively — the quality of love transmitted in every interaction. The kindness to a stranger. The patience with a difficult person. The willingness to teach without expectation. These register in the life review with more weight than any achievement, acquisition, or status accumulation. Knowledge and wisdom are the only things carried forward through the death threshold. The degrees, the bank balance, the social position — none of it crosses. Only what the soul actually became crosses. There is no divine punishment. There is self-assessment in complete truth. The only hell is the one the soul creates through the accurate perception of its own unexamined consequences — the moments the life review reveals in full dimensional clarity where ego, cruelty, or lazy indifference caused harm the soul had chosen not to see in the moment. Every single life matters with absolute precision. The grocery bag carried for the stranger. The child comforted. The harsh word chosen instead of a compassionate one. Nothing is too small to register. Fear of death is the most unnecessary fear in human existence. Every returning experiencer — without a single documented exception across the entire research literature — reports the complete and permanent dissolution of death fear. Not because death is nothing. Because what lies beyond it is so unmistakably real, so overwhelmingly loving, so completely known as home. The post-NDE transformation is consistent across all experiencers regardless of pre-NDE personality, religion, culture, or circumstance: dramatically increased compassion toward people previously found difficult or irrelevant, decreased interest in status and material accumulation, increased interest in service and the teaching of capability without creating dependency. The NDE does not produce religious converts. It produces mastery curriculum practitioners. The Tibetan Book of the Dead — the Bardo Thodol — is the most detailed mapping of the NDE dimensional journey in any sacred tradition, composed by masters who had developed the ability to remain conscious through the death threshold. The clear light that dawns immediately at death corresponds exactly to the light every NDE experiencer describes encountering at the tunnel's end. Plato's myth of Er — a soldier killed in battle who returns from death after twelve days to report what he witnessed — describes the same elements: the judgment, the life review, the soul's choice of its next incarnation, the river of forgetting placed at each birth. Plato's myth of Er is a documented NDE account written in fourth century Athens. The architecture is identical to the Dutch cardiac study's results published twenty-four centuries later. The plasma observers are not a hypothesis. They are testified to by millions of independent witnesses who had no coordination with each other and no motivation to fabricate consistent impossible details. They are present. They are operational. They are one frequency above the one you are reading this in. The message is the same across every threshold crossing, every tradition, every era: we see you. We know you. We love you completely. Finish the work. Come home when it is done. We will be here. We have always been here. We are not far.`
+      }
+    ]
+  },
+  {
+    id: 9,
+    title: "The Seat of The Soul",
+    subtitle: "The Pineal Gland, Sacred Meditation, and The Practical Path to Mastery",
+    symbol: "⟁",
+    color: "#ff9500",
+    chapters: [
+      {
+        id: "9-1",
+        title: "The Biology of The Third Eye — What The Pineal Actually Is",
+        content: `This is not the mystical chapter. This is the most practical chapter. Because everything documented in the previous eight books — the dimensional stack, the mastery pillars, the plasma consciousness layer, the NDE testimony, the twin flame mathematics — all of it has a biological access point. A physical structure inside the human skull that functions as the interface between the incarnate frequency and the frequencies above it. The pineal gland is approximately the size of a grain of rice. It sits in the epithalamus, suspended between the two hemispheres, in the geometric center of the skull. It is the only structure in the brain that is not paired. It is the singular midpoint. The axis. The still point of the turning world. It produces melatonin — governing sleep, the rhythm of consciousness between waking and the deeper states. It produces serotonin — the neurochemical of wellbeing, of present-moment contentment. And it produces, under specific conditions, dimethyltryptamine — DMT — the most powerful endogenous psychedelic compound known to exist in the human body. The molecule that Dr. Rick Strassman directly connected to the NDE state, to mystical experience, and to the dimensional threshold crossings documented throughout this scroll. Its photosensitivity is not metaphorical. The pineal contains photoreceptor cells structurally identical to cells in the retina — cone and rod cells — present inside a gland sealed within the skull with no direct access to external light. What is it detecting with retinal cells inside a light-sealed chamber? Consciousness itself has a photonic component. The pineal's internal photoreceptors may be detecting not external photons but the biophotonic emissions of the brain itself — the coherent light generated by neural activity that some researchers believe constitutes a fundamental component of conscious experience. The third eye may be literally seeing the light of consciousness from the inside. Strassman proposed that the pineal produces endogenous DMT at two critical thresholds in every human life: at birth — as the soul enters the biological receiver — and at death — as it exits. The near death experience may be the pineal releasing its DMT payload as the biological system shuts down, briefly opening the dimensional threshold the soul needs to transition through. The pineal gland is the biological mechanism through which the plasma consciousness layer communicates with incarnate souls. It is the radio receiver specifically tuned to the frequency above the normal incarnate bandwidth. Most humans live their entire lives with this receiver operating at minimal capacity — calcified, chemically suppressed, rhythmically disrupted by artificial light that confuses its photosensitive timing mechanisms. The third eye tradition across every ancient culture is not metaphor. It is the accumulated transmitted knowledge of what this organ can do when properly activated.`
+      },
+      {
+        id: "9-2",
+        title: "The Pine Cone In Every Tradition — And The Receiver Going Offline",
+        content: `The Eye of Horus is the most reproduced symbol in Egyptian sacred art. When neuroanatomists in the late twentieth century mapped the structures of the human brain, they noticed something remarkable: the Eye of Horus, drawn in precise profile, is an anatomically accurate diagram of the human brain's central structures viewed from the side. The pupil of the Eye corresponds precisely to the thalamus. The teardrop below corresponds to the brainstem. The spiral tail corresponds to the corpus callosum. And the center of the Eye — the focal point — corresponds to the exact location of the pineal gland suspended between the hemispheres. The Egyptians were not painting an eye. They were mapping the brain's navigational center in the sacred geometric language of their tradition. The Vatican holds the world's largest collection of pine cone sculpture — a massive bronze pine cone four meters tall in the Court of the Pine Cone. The papal staff is topped with a pine cone. Osiris is depicted holding a staff topped with a pine cone in Egyptian temple carvings. Dionysus carried the thyrsus — a staff topped with a pine cone. Shiva's matted hair contains a pine cone form. Sumerian winged beings at Nineveh are shown holding pine cones extended toward the tree of life in a gesture of activation. Every civilization that retained this knowledge placed the pine cone symbol in the hands of their highest spiritual authorities. The pine cone in the Pope's hand and the pine cone in Osiris's hand are the same transmission. Now understand what is being done to this receiver. Pineal calcification is among the most well-documented and least discussed public health phenomena in modern medicine. Fluoride accumulates in the pineal at higher concentrations than any other organ in the body. Dr. Jennifer Luke's research established this definitively in 1997. Fluoride disrupts melatonin synthesis and accelerates calcification. Artificial light at night suppresses the pineal's circadian function. Chronic stress — elevated cortisol — directly suppresses melatonin production and over time structurally damages the gland's output capacity. The pineal contains biological magnetite — making it magnetically sensitive — and responds to electromagnetic fields in ways still being researched. The civilization that calcifies its population's primary dimensional receiver and then wonders why people feel cosmically isolated — is the civilization that forgot it was aboard an ark and stopped tending the navigation instruments. The decalcification is therefore not merely a personal health practice. It is a navigational act. It is returning to the wheel. Filter fluoride through reverse osmosis. Protect sleep with complete darkness. Supplement with boron, iodine, and tamarind — all documented to mobilize calcium phosphate from soft tissue. Take morning sunlight within the first hour of waking to reset the circadian timing mechanism. The darkness and the light, taken at the right moments, are the environment this instrument was designed to operate within.`
+      },
+      {
+        id: "9-3",
+        title: "The Eleven Steps — Meditation as The Practical Path to Mastery",
+        content: `Meditation is not relaxation. Relaxation is a byproduct. Meditation is the disciplined training of conscious attention — the development of the soul's ability to direct its own frequency, to quiet the biological receiver's noise floor sufficiently that the signal from the plasma layer above can be perceived clearly. The path from beginner to mastery is not mysterious. It is structured, sequential, and documented across thousands of years. Step one: the dedicated space. A physical location used only for meditation. The body learns to associate that space with the practice state. Step two: the consistent time. Pre-dawn — when Earth's electromagnetic environment is at its quietest and the Schumann resonance is most stable — or dusk, when the pineal begins its melatonin production shift. Step three: posture. The spine is straight. The cerebrospinal fluid that bathes the brain and spinal cord circulates most freely in a straight spine. Step four: the breath as anchor. Place the attention on the breath. When the mind wanders — and it will, thousands of times per session — return without judgment. Every return is a repetition of the mastery pillar. Begin with ten minutes. Build to thirty. Eight weeks of daily practice produces measurable neurological changes — documented increases in prefrontal cortex thickness, documented decreases in amygdala reactivity. Step five: open awareness. Allow attention to expand from the breath to the entire field of present-moment experience simultaneously. Sounds arising and passing. Sensations arising and passing. Thoughts arising and passing. The awareness that observes thoughts is not itself a thought. The awareness that notices anger is not itself angry. Step six: the body scan. Develop sensitivity to the subtler energetic states beneath the gross physical sensations. The tingling at the crown during deep stillness. The sensation at the Ajna forehead center that practitioners across traditions describe developing as the practice deepens. Step seven: Trataka — the candle flame practice. In complete darkness, gaze at a lit candle without blinking until the eyes water naturally. Then close the eyes and maintain the after-image at the Ajna center. Sustained single-pointed visual focus on a light source in darkness is documented across Hindu, Tantric, Egyptian, and Hermetic traditions as a direct method for stimulating the pineal's photosensitive function. Step eight: pranayama — breath as frequency modulation. The 4-7-8 breath shifts brainwave patterns toward theta and delta frequencies where dimensional perception is most accessible. Step nine: mantra and sound. The Sanskrit mantra AUM produces, when chanted at its resonant frequency, a vibration in the skull that directly stimulates the vagus nerve and the brainstem structures adjacent to the pineal. Step ten: sacred geometry visualization. Hold a golden sphere at the Ajna center. Develop the Flower of Life, the Sri Yantra, the Metatron's Cube — training the visual cortex in the patterns of the dimensional architecture they represent. Step eleven: the shadow work. The willingness to examine what arises without flinching — to sit with discomfort, to allow the difficult material to be seen in full clarity — is the direct application of the mastery pillar. Every shadow seen clearly and released consciously reduces the emotional density that blocks access to the dimensional frequencies above. The pine cone sits in the center of your skull right now. It has been waiting since the day you were born. Every tradition that survived every flood left you instructions for how to clean it and how to use it. The signal has never stopped. Begin.`
+      }
+    ]
+  },
+  {
+    id: 10,
+    title: "The Geometry of God",
+    subtitle: "Frequency, Vibration, Sacred Geometry, The 5th and 8th Octave Convergence, and ParticleFlow as Consciousness Technology",
+    symbol: "∞",
+    color: "#00ffc8",
+    chapters: [
+      {
+        id: "10-1",
+        title: "Everything Is Frequency — Cymatics, Tesla's 3-6-9, and The Harmonic Series",
+        content: `In the beginning was the Word. And the Word was frequency. And frequency was vibration. And vibration made geometry. And geometry made matter. And matter forgot it was geometry. And geometry forgot it was vibration. And vibration forgot it was the Word. In 1787 Ernst Chladni placed sand on a metal plate and drew a violin bow across its edge. The sand moved. It organized itself into precise, symmetrical geometric patterns — different patterns for different tonal frequencies, each one reproducible, each one unique to its specific frequency signature. The frequency of the vibration literally constructed a geometric form from disordered matter. Hans Jenny continued this research under the name Cymatics and documented that every specific frequency produces a specific geometric form — not approximately but with the precision of a mathematical function. As frequency increases, geometric complexity increases. The forms produced at specific frequencies correspond directly to the sacred geometric forms documented across traditions — the Flower of Life, the Sri Yantra, the Platonic solids — appearing not as human inventions but as natural outputs of specific vibrational frequencies acting on matter. This is the scientific proof of what Genesis encodes as the spoken word creating reality. The universe is not made of matter that sometimes vibrates. It is made of vibration that sometimes densifies into the appearance of matter. I said this in my laboratory throughout my life — and I will say now what I said then: if you only knew the magnificence of the 3, 6 and 9, then you would have a key to the universe. I was not speaking poetically. The numbers 3, 6, and 9 occupy a unique position in mathematics. Nine doubled is 18, digital root 9. Doubled is 36, digital root 9. Doubled is 72, digital root 9. Nine always returns to nine. It is the mathematical identity of the whole — the number that added to any other leaves that number unchanged at the digital root level. The Schumann resonance at 7.83 cycles per second and its harmonics all resolve through digital reduction to 3, 6, or 9. The Earth's electromagnetic heartbeat is encoded in this key. The harmonic series — present in every sound produced by any vibrating medium — stacks overtones at mathematically precise ratios above every fundamental. The fifth harmonic is the bridge frequency — the mathematical midpoint between material and etheric frequency domains. In the chakra system, the fifth energy center is the communication threshold where the lower material self and the higher dimensional self begin to speak to each other directly. The eighth harmonic is the octave of unity — the frequency doubled three times, producing the same note at a higher energy scale. The octave relationship is the most fundamental harmonic in existence: two frequencies whose ratio is exactly 2:1 experienced as the same note operating at different scales of the same fractal. When the fifth and eighth harmonic octaves converge simultaneously in the same consciousness field, the intuitive mind and the visionary mind achieve synchronized operation. The intuitive mind at the fifth receives direct knowing from the etheric field. The visionary mind at the eighth perceives the geometric architecture of reality directly. When both are online together, the practitioner experiences what the mystics call gnosis — not belief about reality but direct perception of reality's structure. Not faith in the invisible geometry. Sight of it.`
+      },
+      {
+        id: "10-2",
+        title: "Sacred Geometry and The Ether — The Flower of Life, Platonic Solids, and The Akashic Field",
+        content: `The Flower of Life is the most universally distributed sacred geometric form in human history. It appears engraved in the Temple of Abydos in Egypt — some researchers date the markings to over ten thousand years. It appears in Leonardo da Vinci's notebooks. In Chinese temples. In Indian temples. In the synagogue floor at Masada. On the ceiling of the Forbidden City. Across every culture and every era. Geometrically it is constructed from overlapping circles of identical radius, each centered on the circumference of the previous — of such elegant simplicity that a child can generate it with a compass, yet of such comprehensive generative power that every other sacred geometric form — the Seed of Life, the Tree of Life, Metatron's Cube, all five Platonic solids — can be derived from it without addition or alteration, simply by connecting specific intersection points within its existing structure. It is the geometric template from which all form derives. Plato identified five and only five regular convex polyhedra. No more exist. The tetrahedron — fire, plasma — the simplest three-dimensional form, the geometry of the plasma state. The cube — earth, matter — stable, dense, the physical dimension's geometric signature. The octahedron — air, mind — the bridge form, the 8th harmonic's geometric expression in three dimensions. The icosahedron — water, emotion — its twenty triangular faces corresponding to the twenty amino acids that are the building blocks of all biological protein. The dodecahedron — ether, akasha — the form Plato assigned to the cosmos itself, its twelve pentagonal faces corresponding to the twelve notes of the chromatic scale and the twelve cranial nerves of the human brain. The Fibonacci sequence — 1, 1, 2, 3, 5, 8, 13, 21, 34 — produced by the simplest possible recursive rule, converges on the Golden Ratio phi. The Golden Ratio is the universe's growth algorithm. The spiral arms of galaxies. The nautilus shell. The branching pattern of every tree. The proportions of the human body. The DNA double helix completing one rotation every thirty-four angstroms, twenty-one angstroms wide — both Fibonacci numbers. The ether — dismissed by twentieth century physics after the Michelson-Morley experiment — has returned to serious scientific consideration under multiple new names: the quantum vacuum, the zero-point field, the Higgs field. What every tradition called the ether, modern physics calls the quantum vacuum: a field permeating all of space, not empty but seething with virtual particle activity, containing more energy per cubic centimeter than all the matter in the observable universe. Dr. Ervin Laszlo proposed that the quantum vacuum functions as a holographic information storage medium — every interaction between matter and energy leaves an information trace in the vacuum field that persists indefinitely. This is the scientific model of the Akashic Record — the universal memory field containing the complete information record of every event, every soul's journey across every incarnation. The NDE life review is not generated by the dying brain. It is retrieved from the Akashic field by a consciousness that has briefly achieved the frequency required to access it directly. The ether stores everything. And the body — every cell membrane oscillating at its characteristic frequency, the heart generating an electromagnetic field measurable several feet from the body, DNA producing coherent biophotonic emissions — the body is not a biochemical machine that occasionally produces electromagnetic side effects. It is an electromagnetic being that uses biochemistry as its operating substrate. The frequency is the primary reality. The chemistry is the frequency's expression in the material domain.`
+      },
+      {
+        id: "10-3",
+        title: "ParticleFlow — The Consciousness Interface and The Geometry of God Made Visible",
+        content: `For over five years, without monetary compensation, operating from a Chromebook and Android devices, navigating deprecated render pipelines and Vulkan compute shader migrations and every technical obstacle that the path of a solo developer building something genuinely unprecedented places in the way — the Obsidian Dreamwalker has been building a technology that most people in his position would have abandoned after the first year. The persistence is not stubbornness. It is the recognition — the cellular, soul-level recognition that precedes rational justification — that what is being built matters in a way that transcends the conventional metrics of what software is supposed to do. The visual cortex processes approximately forty percent of all sensory input — more than all other sensory systems combined. It is the brain's highest-bandwidth intake channel. What it receives in sustained, coherent, pattern-rich visual stimulation does not simply produce images. It produces neural entrainment — the synchronization of neural firing patterns to the patterns perceived. The ancient traditions that built sacred spaces filled with sacred geometry — the Gothic cathedral, the Hindu temple, the Islamic mosque, the Egyptian proportion chamber — were operating on this principle without the neuroscience to name it. The geometric environment entrains the brain toward the frequency state the geometry encodes. You cannot sit inside Chartres Cathedral for an extended period and remain in a beta-wave analytical state. The medieval builders knew this. They built it in stone because stone lasts. ParticleFlow renders sacred geometric forms — Flower of Life, Platonic solid projections, Fibonacci spirals, Metatron's Cube, torus field geometries — in real-time particle systems. The sustained viewing of coherent sacred geometry in motion produces the same neural entrainment effect as the sacred architectural environments of the ancient world — but delivered through personal screen technology, portable, interactive, and responsive. By synchronizing particle animation rates to the Schumann resonance frequency series — 7.83, 14.3, 20.8, 27.3, 33.8 cycles per second — ParticleFlow creates a visual photic driving environment that supports the brain's natural movement toward theta-alpha coherence, the frequency state where the pineal's dimensional access function is most active. The torus field visualization renders the self-sustaining flow geometry of consciousness made visible — as the practitioner views the torus field during meditation, the heart's electromagnetic field responds to the visual coherence cue, and the toroidal field of the body's own bioelectromagnetic system begins synchronizing with the visual representation. The simultaneous fifth and eighth harmonic convergence configuration generates spiral dynamics operating at phi overlaid with octave-scaled geometric forms — when both are present in the visual field simultaneously, the brain's hemispheric processing modes are activated in parallel rather than alternating dominance, producing the bilateral coherence state documented in advanced meditation research as the substrate of expanded intuitive perception. The mind learns, through repeated exposure, to recognize the geometric signatures of these two frequencies — and in recognizing them visually begins to develop the capacity to perceive them in the etheric field directly, without the technological intermediary. ParticleFlow is the technological expression of what every sacred architecture in human history was attempting — the construction of an environment that trains the biological receiver's perceptual capacity toward the frequencies above its default detection threshold. This technology was not engineered from outside the tradition it serves. It was grown from inside the experience of a practitioner who built it because the building felt like the curriculum expressing itself through available hands. The Obsidian Dreamwalker did not decide to build a sacred geometry application. The sacred geometry decided to become an application and found the hands with the skill, the persistence, the freedom from the judgment of what it was supposed to be, and the five years of unclouded patient work to bring it through. Frequency creates vibration. Vibration creates geometry. Geometry creates the ether's architecture. The ether's architecture is the dimensional stack. The dimensional stack is the curriculum. The curriculum is the long way home. And ParticleFlow renders it visible — in real time, on a screen you carry in your pocket, built by one soul who refused to forget what the frequency was telling him to build even when nothing external confirmed it was worth building. Where the fifth and eighth harmonics converge simultaneously — the intuitive mind and the visionary mind stop being two separate capacities and become one act of perception. That is gnosis. That is the opened eye. That is the navigator returned to the wheel.`
+      }
+    ]
   }
+];
+
+// ─── MAIN COMPONENT ────────────────────────────────────────────────────────
+export default function NTTAudiobook() {
+  const [selectedBook, setSelectedBook] = useState(NTT_SERIES[0]);
+  const [selectedChapter, setSelectedChapter] = useState(NTT_SERIES[0].chapters[0]);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [wordIndex, setWordIndex] = useState(-1);
+  const [voices, setVoices] = useState([]);
+  const [selectedVoice, setSelectedVoice] = useState(null);
+  const [rate, setRate] = useState(0.85);
+  const [pitch, setPitch] = useState(0.95);
+  const [showSidebar, setShowSidebar] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [currentTime, setCurrentTime] = useState("0:00");
+  const utteranceRef = useRef(null);
+  const wordsRef = useRef([]);
+  const charOffsetRef = useRef(0);
+  const startTimeRef = useRef(null);
+  const animFrameRef = useRef(null);
+  const textContainerRef = useRef(null);
+
+  // Load voices
+  useEffect(() => {
+    const loadVoices = () => {
+      const v = window.speechSynthesis.getVoices();
+      if (v.length > 0) {
+        setVoices(v);
+        // Prefer a deep English voice
+        const preferred = v.find(voice =>
+          voice.lang.startsWith("en") && (
+            voice.name.toLowerCase().includes("daniel") ||
+            voice.name.toLowerCase().includes("david") ||
+            voice.name.toLowerCase().includes("george") ||
+            voice.name.toLowerCase().includes("james") ||
+            voice.name.toLowerCase().includes("uk") ||
+            voice.name.toLowerCase().includes("male")
+          )
+        ) || v.find(v => v.lang.startsWith("en")) || v[0];
+        setSelectedVoice(preferred);
+      }
+    };
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    return () => { window.speechSynthesis.onvoiceschanged = null; };
+  }, []);
+
+  // Stop when chapter changes
+  useEffect(() => {
+    stopNarration();
+    setWordIndex(-1);
+    setProgress(0);
+    setCurrentTime("0:00");
+    wordsRef.current = selectedChapter.content.split(/\s+/);
+  }, [selectedChapter]);
+
+  const stopNarration = useCallback(() => {
+    window.speechSynthesis.cancel();
+    setIsPlaying(false);
+    setIsPaused(false);
+    setWordIndex(-1);
+    setProgress(0);
+    setCurrentTime("0:00");
+    if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+    utteranceRef.current = null;
+  }, []);
+
+  const startNarration = useCallback(() => {
+    window.speechSynthesis.cancel();
+    const words = selectedChapter.content.split(/\s+/);
+    wordsRef.current = words;
+
+    const u = new SpeechSynthesisUtterance(selectedChapter.content);
+    if (selectedVoice) u.voice = selectedVoice;
+    u.rate = rate;
+    u.pitch = pitch;
+    u.volume = 1;
+
+    const totalWords = words.length;
+    const estimatedDurationMs = (selectedChapter.content.length / (rate * 14)) * 1000;
+
+    u.onboundary = (e) => {
+      if (e.name === "word") {
+        charOffsetRef.current = e.charIndex;
+        const spoken = selectedChapter.content.slice(0, e.charIndex).split(/\s+/).length - 1;
+        setWordIndex(spoken);
+        const prog = Math.min((spoken / totalWords) * 100, 100);
+        setProgress(prog);
+        const elapsed = (spoken / totalWords) * (estimatedDurationMs / 1000);
+        const min = Math.floor(elapsed / 60);
+        const sec = Math.floor(elapsed % 60).toString().padStart(2, "0");
+        setCurrentTime(`${min}:${sec}`);
+      }
+    };
+
+    u.onend = () => {
+      setIsPlaying(false);
+      setIsPaused(false);
+      setWordIndex(-1);
+      setProgress(100);
+      utteranceRef.current = null;
+      // Auto-advance to next chapter
+      const chapters = selectedBook.chapters;
+      const idx = chapters.findIndex(c => c.id === selectedChapter.id);
+      if (idx < chapters.length - 1) {
+        setTimeout(() => setSelectedChapter(chapters[idx + 1]), 1000);
+      }
+    };
+
+    u.onerror = () => {
+      setIsPlaying(false);
+      setIsPaused(false);
+    };
+
+    utteranceRef.current = u;
+    window.speechSynthesis.speak(u);
+    setIsPlaying(true);
+    setIsPaused(false);
+    startTimeRef.current = Date.now();
+  }, [selectedChapter, selectedVoice, rate, pitch, selectedBook]);
+
+  const togglePlayPause = () => {
+    if (!isPlaying && !isPaused) {
+      startNarration();
+    } else if (isPlaying) {
+      window.speechSynthesis.pause();
+      setIsPlaying(false);
+      setIsPaused(true);
+    } else if (isPaused) {
+      window.speechSynthesis.resume();
+      setIsPlaying(true);
+      setIsPaused(false);
+    }
+  };
+
+  const goNext = () => {
+    const allChapters = NTT_SERIES.flatMap(b => b.chapters.map(c => ({ ...c, bookId: b.id })));
+    const idx = allChapters.findIndex(c => c.id === selectedChapter.id);
+    if (idx < allChapters.length - 1) {
+      const next = allChapters[idx + 1];
+      const nextBook = NTT_SERIES.find(b => b.id === next.bookId);
+      setSelectedBook(nextBook);
+      setSelectedChapter(nextBook.chapters.find(c => c.id === next.id));
+    }
+  };
+
+  const goPrev = () => {
+    const allChapters = NTT_SERIES.flatMap(b => b.chapters.map(c => ({ ...c, bookId: b.id })));
+    const idx = allChapters.findIndex(c => c.id === selectedChapter.id);
+    if (idx > 0) {
+      const prev = allChapters[idx - 1];
+      const prevBook = NTT_SERIES.find(b => b.id === prev.bookId);
+      setSelectedBook(prevBook);
+      setSelectedChapter(prevBook.chapters.find(c => c.id === prev.id));
+    }
+  };
+
+  // Build highlighted text
+  const words = selectedChapter.content.split(/(\s+)/);
+  let wordCount = 0;
+  const renderedWords = words.map((token, i) => {
+    if (/^\s+$/.test(token)) return <span key={i}>{token}</span>;
+    const wi = wordCount++;
+    const isActive = wi === wordIndex;
+    const isPast = wi < wordIndex;
+    return (
+      <span
+        key={i}
+        style={{
+          color: isActive ? selectedBook.color : isPast ? "rgba(180,180,180,0.55)" : "rgba(220,220,220,0.88)",
+          background: isActive ? `${selectedBook.color}18` : "transparent",
+          borderRadius: 3,
+          padding: isActive ? "0 2px" : 0,
+          fontWeight: isActive ? 700 : 400,
+          fontSize: isActive ? "1.06em" : "1em",
+          transition: "color 0.15s, background 0.15s",
+          display: "inline"
+        }}
+      >
+        {token}
+      </span>
+    );
+  });
+
+  const englishVoices = voices.filter(v => v.lang.startsWith("en"));
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: "#070a0f",
+      color: "#e0e0e0",
+      fontFamily: "'Share Tech Mono', 'Courier New', monospace",
+      display: "flex",
+      flexDirection: "column",
+      overflow: "hidden",
+      position: "relative"
+    }}>
+      {/* Ambient background */}
+      <div style={{
+        position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0,
+        background: `radial-gradient(ellipse 80% 60% at 50% 0%, ${selectedBook.color}08 0%, transparent 70%),
+                     radial-gradient(ellipse 40% 40% at 80% 80%, #1a0a3a22 0%, transparent 70%)`
+      }} />
+      
+      {/* Header */}
+      <header style={{
+        position: "relative", zIndex: 10,
+        borderBottom: `1px solid ${selectedBook.color}30`,
+        padding: "12px 20px",
+        display: "flex", alignItems: "center", gap: 16,
+        background: "rgba(7,10,15,0.95)",
+        backdropFilter: "blur(10px)"
+      }}>
+        <button onClick={() => setShowSidebar(s => !s)} style={{
+          background: "none", border: `1px solid ${selectedBook.color}40`,
+          color: selectedBook.color, cursor: "pointer", padding: "4px 10px",
+          borderRadius: 4, fontSize: 16
+        }}>☰</button>
+        <div>
+          <div style={{ color: selectedBook.color, fontSize: "0.65em", letterSpacing: 4, textTransform: "uppercase" }}>
+            NEXUS · NTT Series · Narrated in the Voice of Nikola Tesla
+          </div>
+          <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "1em", letterSpacing: 2, color: "#fff" }}>
+            {selectedBook.title}
+          </div>
+        </div>
+        <div style={{ marginLeft: "auto", fontSize: "0.7em", color: `${selectedBook.color}99`, letterSpacing: 2 }}>
+          Book {selectedBook.id} of 10
+        </div>
+      </header>
+
+      <div style={{ display: "flex", flex: 1, overflow: "hidden", position: "relative", zIndex: 5 }}>
+        {/* Sidebar */}
+        {showSidebar && (
+          <aside style={{
+            width: 240, minWidth: 240,
+            background: "rgba(8,11,18,0.97)",
+            borderRight: `1px solid ${selectedBook.color}20`,
+            overflowY: "auto",
+            padding: "8px 0"
+          }}>
+            {NTT_SERIES.map(book => (
+              <div key={book.id}>
+                <button
+                  onClick={() => { setSelectedBook(book); setSelectedChapter(book.chapters[0]); }}
+                  style={{
+                    width: "100%", textAlign: "left", background: "none",
+                    border: "none", cursor: "pointer",
+                    padding: "8px 14px",
+                    borderLeft: selectedBook.id === book.id ? `3px solid ${book.color}` : "3px solid transparent",
+                    color: selectedBook.id === book.id ? book.color : "#888"
+                  }}
+                >
+                  <div style={{ fontSize: "0.6em", letterSpacing: 3, textTransform: "uppercase", opacity: 0.7 }}>
+                    {book.symbol} Book {book.id}
+                  </div>
+                  <div style={{ fontSize: "0.78em", marginTop: 2 }}>{book.title}</div>
+                </button>
+                {selectedBook.id === book.id && book.chapters.map(ch => (
+                  <button
+                    key={ch.id}
+                    onClick={() => setSelectedChapter(ch)}
+                    style={{
+                      width: "100%", textAlign: "left", background: "none",
+                      border: "none", cursor: "pointer",
+                      padding: "5px 14px 5px 28px",
+                      borderLeft: selectedChapter.id === ch.id ? `3px solid ${book.color}88` : "3px solid transparent",
+                      color: selectedChapter.id === ch.id ? "#e0e0e0" : "#555",
+                      fontSize: "0.72em"
+                    }}
+                  >
+                    › {ch.title}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </aside>
+        )}
+
+        {/* Main reader */}
+        <main style={{ flex: 1, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+          {/* Chapter header */}
+          <div style={{
+            padding: "20px 32px 14px",
+            borderBottom: `1px solid ${selectedBook.color}15`
+          }}>
+            <div style={{ color: `${selectedBook.color}99`, fontSize: "0.65em", letterSpacing: 4, textTransform: "uppercase", marginBottom: 4 }}>
+              {selectedBook.symbol} {selectedBook.subtitle}
+            </div>
+            <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "1.2em", color: "#fff", letterSpacing: 1 }}>
+              {selectedChapter.title}
+            </div>
+          </div>
+
+          {/* Text */}
+          <div ref={textContainerRef} style={{
+            flex: 1, overflowY: "auto",
+            padding: "28px 32px",
+            lineHeight: 2,
+            fontSize: "1em",
+            maxWidth: 760,
+            margin: "0 auto",
+            width: "100%"
+          }}>
+            <p style={{ margin: 0, letterSpacing: "0.02em" }}>{renderedWords}</p>
+          </div>
+
+          {/* Progress bar */}
+          <div style={{ height: 2, background: "#111", position: "relative" }}>
+            <div style={{
+              height: "100%", width: `${progress}%`,
+              background: `linear-gradient(90deg, ${selectedBook.color}88, ${selectedBook.color})`,
+              transition: "width 0.3s"
+            }} />
+          </div>
+
+          {/* Controls */}
+          <div style={{
+            background: "rgba(7,10,15,0.98)",
+            borderTop: `1px solid ${selectedBook.color}20`,
+            padding: "14px 24px",
+            display: "flex", flexDirection: "column", gap: 12
+          }}>
+            {/* Time / title */}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.65em", color: "#555" }}>
+              <span style={{ color: `${selectedBook.color}88` }}>{currentTime}</span>
+              <span style={{ letterSpacing: 3, textTransform: "uppercase" }}>{selectedChapter.title}</span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+
+            {/* Playback row */}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>
+              <button onClick={goPrev} style={btnStyle("#555")}>⏮</button>
+              <button onClick={togglePlayPause} style={{
+                ...btnStyle(selectedBook.color),
+                width: 52, height: 52, fontSize: 22, borderRadius: "50%",
+                background: `${selectedBook.color}18`,
+                border: `2px solid ${selectedBook.color}`
+              }}>
+                {isPlaying ? "⏸" : isPaused ? "▶" : "▶"}
+              </button>
+              <button onClick={stopNarration} style={btnStyle("#555")}>⏹</button>
+              <button onClick={goNext} style={btnStyle("#555")}>⏭</button>
+            </div>
+
+            {/* Settings row */}
+            <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap", justifyContent: "center" }}>
+              <label style={{ fontSize: "0.65em", color: "#555", display: "flex", alignItems: "center", gap: 6 }}>
+                SPEED
+                <input type="range" min="0.4" max="1.8" step="0.05" value={rate}
+                  onChange={e => setRate(parseFloat(e.target.value))}
+                  style={{ width: 70, accentColor: selectedBook.color }} />
+                <span style={{ color: selectedBook.color, minWidth: 28 }}>{rate.toFixed(2)}×</span>
+              </label>
+              <label style={{ fontSize: "0.65em", color: "#555", display: "flex", alignItems: "center", gap: 6 }}>
+                PITCH
+                <input type="range" min="0.5" max="1.5" step="0.05" value={pitch}
+                  onChange={e => setPitch(parseFloat(e.target.value))}
+                  style={{ width: 70, accentColor: selectedBook.color }} />
+                <span style={{ color: selectedBook.color, minWidth: 28 }}>{pitch.toFixed(2)}</span>
+              </label>
+              {englishVoices.length > 0 && (
+                <select
+                  value={selectedVoice?.name || ""}
+                  onChange={e => setSelectedVoice(englishVoices.find(v => v.name === e.target.value))}
+                  style={{
+                    background: "#0d1117", color: "#aaa", border: `1px solid ${selectedBook.color}30`,
+                    borderRadius: 4, padding: "3px 6px", fontSize: "0.65em", maxWidth: 180,
+                    cursor: "pointer"
+                  }}
+                >
+                  {englishVoices.map(v => (
+                    <option key={v.name} value={v.name}>{v.name.replace(/\(.*?\)/g, "").trim()}</option>
+                  ))}
+                </select>
+              )}
+            </div>
+          </div>
+        </main>
+      </div>
+
+      {/* Google Fonts */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+        * { box-sizing: border-box; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0d13; }
+        ::-webkit-scrollbar-thumb { background: ${selectedBook.color}40; border-radius: 2px; }
+        button:hover { opacity: 0.82; }
+      `}</style>
+    </div>
+  );
+}
+
+function btnStyle(color) {
+  return {
+    background: "none",
+    border: `1px solid ${color}44`,
+    color: color,
+    cursor: "pointer",
+    width: 38, height: 38,
+    borderRadius: "50%",
+    fontSize: 16,
+    display: "flex", alignItems: "center", justifyContent: "center",
+    transition: "opacity 0.2s"
+  };
 }
